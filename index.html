@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog André Neves</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f0f0f0;
+      color: #333;
+      transition: 0.5s;
+      line-height: 1.8;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      flex-wrap: wrap;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe600;
+    }
+
+    #toggleTheme {
+      margin-left: 20px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 150px 20px 80px 20px;
+      background: linear-gradient(135deg, #1d976c, #93f9b9);
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 46px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* Seções */
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 34px;
+      margin-bottom: 40px;
+      border-left: 6px solid #ff512f;
+      padding-left: 14px;
+      color: #ff512f;
+    }
+
+
+    /* Grid de posts/opiniões/obras */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    .post {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .post:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .post h3 {
+      color: #dd2476;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .post img {
+      display: block;
+      margin: 0 auto 20px;
+      width: 60%;
+      max-width: 300px;
+      border-radius: 12px;
+    }
+
+    /* Obras interativas */
+    .obra-card {
+      cursor: pointer;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      border-radius: 12px;
+      transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+    }
+
+    .obra-card:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(135deg, #fcb69f, #ff512f);
+      color: #fff;
+    }
+
+    .obra-card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .sinopse {
+      margin-top: 20px;
+      text-align: center;
+      font-style: italic;
+      color: #dd2476;
+      min-height: 50px;
+      transition: opacity 0.3s;
+    }
+
+    /* Botões */
+    button {
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      border: none;
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.08);
+    }
+
+    /* Formulários */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    input,
+    textarea {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 16px;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #dd2476;
+      box-shadow: 0 0 10px rgba(221, 36, 118, 0.4);
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 40px 15px;
+      background: #222;
+      color: #fff;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+
+    footer img {
+      width: 10%;
+    }
+
+    /* Tema escuro */
+    body.dark {
+      background: #222;
+      color: #f5f5f5;
+    }
+
+    body.dark .post,
+    body.dark form {
+      background: #333;
+      color: #fff;
+    }
+
+    body.dark input,
+    body.dark textarea {
+      background: #444;
+      color: #fff;
+      border-color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Blog André Neves</h1>
+    <nav>
+      <ul>
+        <li><a href="#biografia">Biografia</a></li>
+        <li><a href="#obras">Obras</a></li>
+        <li><a href="#opiniao">Opiniões</a></li>
+        <li><a href="#comentarios">Comentários</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button id="toggleTheme">🌙 Mudar Tema</button>
+  </header>
+
+  <section class="hero">
+    <h2>Bem-vindo ao Blog André Neves</h2>
+    <p>Explore a trajetória, obras e reflexões sobre o renomado autor e ilustrador.</p>
+  </section>
+
+  <section id="biografia">
+    <h2>Biografia</h2>
+    <div class="post">
+      <img src="img/AndreNeves.jpg" alt="">
+      <h3>Quem é André Neves?</h3>
+      <p>André Neves nasceu em Recife (PE), em 1973, e vive atualmente em Porto Alegre (RS). Formado em Artes Plásticas
+        e Relações Públicas, é escritor, ilustrador e arte-educador. Recebeu prêmios como Prêmio Jabuti e FNLIJ.</p>
+    </div>
+  </section>
+
+  <section id="obras">
+    <h2>Obras mais conhecidas</h2>
+    <div class="grid" id="obrasGrid">
+      <div class="post obra-card"
+        data-sinopse='Resumo: Conta a história de um coelho de pano que vive escondido no fundo de uma loja. Ele descobre a solidão e aprende sobre amizade e aceitação.
+
+Temas: Solidão, amizade, infância e fantasia.
+
+Curiosidades: É um livro muito premiado e reconhecido por seu texto poético e ilustrações delicadas que remetem ao universo infantil de forma sensível.'>
+        <h3>Lino (2006)</h3>
+      </div>
+      <div class="post obra-card"
+        data-sinopse='Resumo: Inspirado em culturas africanas, o livro acompanha histórias de ancestralidade e imaginação. Explora a conexão com raízes e tradições culturais.
+
+Temas: Cultura africana, identidade, imaginação e memória ancestral.
+
+Curiosidades: Destaca elementos culturais através de ilustrações que misturam cores vibrantes e simbolismos, despertando o interesse de crianças e adultos.'>
+        <h3>Obax (2010)</h3>
+      </div>
+      <div class="post obra-card"
+        data-sinopse='Resumo: Uma história poética que fala sobre família, identidade e sentimentos da infância. Maria Flor é uma personagem que aprende a lidar com mudanças e descobertas.
+
+Temas: Família, crescimento, autoidentidade e sensibilidade infantil.
+
+Curiosidades: O livro é muito apreciado pelo equilíbrio entre narrativa e ilustrações, tornando a experiência de leitura encantadora e emocionalmente rica.'>
+        <h3>Maria Flor (2005)</h3>
+      </div>
+      <div class="post obra-card"
+        data-sinopse='Resumo: Uma homenagem à escrita, à criatividade e à imaginação. Dona Sofia ensina o leitor a perceber a beleza das palavras e letras no cotidiano.
+
+Temas: Escrita, criatividade, imaginação, aprendizagem.
+
+Curiosidades: Premiado por sua abordagem artística e educativa, incentivando o interesse por leitura, caligrafia e arte para crianças.'>
+        <h3>A Caligrafia de Dona Sofia</h3>
+      </div>
+    </div>
+    <div id="obraSinopse" class="sinopse"></div>
+  </section>
+
+  <section id="opiniao">
+    <h2>Minhas Opiniões</h2>
+    <div class="grid" id="opinioesGrid"></div>
+  </section>
+
+  <section id="comentarios">
+    <h2>Adicionar Comentário</h2>
+    <form id="commentForm">
+      <input type="text" placeholder="Seu nome" required>
+      <textarea placeholder="Seu comentário" rows="5" required></textarea>
+      <button type="submit">Enviar Comentário</button>
+    </form>
+    <div class="grid" id="commentsList" style="margin-top:30px;"></div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <form id="formContato">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu email" required>
+      <textarea rows="5" placeholder="Sua mensagem" required></textarea>
+      <button type="submit">Enviar Mensagem</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 - Blog sobre André Neves | Desenvolvido por Eduardo</p>
+    <img src="img/escola-sesi-logo.png" alt="">
+  </footer>
+
+  <script>
+    // Tema claro/escuro
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Mudar Tema" : "🌙 Mudar Tema";
+    });
+
+    // Scroll suave
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Interatividade das obras
+    const obraCards = document.querySelectorAll('.obra-card');
+    const obraSinopse = document.getElementById('obraSinopse');
+    obraCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const sinopse = card.getAttribute('data-sinopse');
+        obraSinopse.style.opacity = 0;
+        setTimeout(() => {
+          obraSinopse.textContent = sinopse;
+          obraSinopse.style.opacity = 1;
+        }, 200);
+      });
+    });
+
+    // Carregar opiniões do backend
+    const opinioesGrid = document.getElementById("opinioesGrid");
+    async function loadOpinions() {
+      try {
+        const res = await fetch('http://localhost:5088/api/Opinions'); // ajuste sua URL
+        const data = await res.json();
+        if (data.length === 0) {
+          opinioesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center;">Nenhuma opinião cadastrada ainda.</p>';
+        } else {
+          data.forEach(op => {
+            const div = document.createElement('div');
+            div.classList.add('post');
+            div.innerHTML = `<h3>${op.author}</h3><p>${op.content}</p>`;
+            opinioesGrid.prepend(div);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        opinioesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center;">Erro ao carregar opiniões.</p>';
+      }
+    }
+    loadOpinions();
+
+    // Comentários via API
+    const commentForm = document.getElementById('commentForm');
+    const commentsList = document.getElementById('commentsList');
+
+    commentForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = { Author: commentForm[0].value, Content: commentForm[1].value };
+      try {
+        const res = await fetch('http://localhost:5088/api/Opinions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        const comment = await res.json();
+        const div = document.createElement('div');
+        div.classList.add('post');
+        div.innerHTML = `<h3>${comment.author}</h3><p>${comment.content}</p>`;
+        commentsList.prepend(div);
+        commentForm.reset();
+      } catch (err) { console.error(err); }
+    });
+  </script>
+</body>
+
+</html>

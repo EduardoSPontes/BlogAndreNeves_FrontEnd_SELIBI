@@ -1,0 +1,86 @@
+/* ===== Estilos Gerais ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  color: #333;
+}
+
+/* ===== Seção de Livros ===== */
+.livros {
+  text-align: center;
+  padding: 40px;
+}
+
+.livros h2 {
+  margin-bottom: 20px;
+}
+
+.livros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Cards ===== */
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-front,
+.card-back {
+  background: linear-gradient(135deg, #f9a825, #ff7043);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 30px;
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+  text-align: center;
+  font-size: 18px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card:hover .card-front {
+  transform: rotateY(180deg);
+}
+
+.card:hover .card-back {
+  transform: rotateY(360deg);
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  animation: fadeIn 0.5s ease;
+  text-align: left;
+}
+
+#close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}

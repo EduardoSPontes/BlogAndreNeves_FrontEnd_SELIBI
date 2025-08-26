@@ -7,321 +7,344 @@
   <title>Blog André Neves</title>
 
   <!-- ========================== CSS ========================== -->
-  <style>
-    /* Reset básico */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
 
-    body {
-      background: #f0f0f0;
-      color: #333;
-      transition: 0.5s;
-      line-height: 1.8;
-      font-size: 16px;
-    }
+#andre-img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  transition: transform 0.4s;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
 
-    /* Header */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: linear-gradient(135deg, #ff512f, #dd2476);
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      flex-wrap: wrap;
-      z-index: 1000;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-    header h1 {
-      font-size: 28px;
-    }
+body {
+  background: #f0f0f0;
+  color: #333;
+  transition: 0.5s;
+  line-height: 1.8;
+  font-size: 16px;
+  background-attachment: fixed;
+}
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  flex-wrap: wrap;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s ease;
+}
 
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
-    }
+header h1 {
+  font-size: 28px;
+  color: #fff;
+}
 
-    nav a:hover {
-      color: #ffe600;
-    }
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
 
-    #toggleTheme {
-      margin-left: 20px;
-      cursor: pointer;
-    }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 150px 20px 80px 20px;
-      background: linear-gradient(135deg, #1d976c, #93f9b9);
-      color: #fff;
-    }
+nav a:hover {
+  color: #ffe600;
+}
 
-    .hero h2 {
-      font-size: 46px;
-      margin-bottom: 20px;
-    }
+#toggleTheme {
+  margin-left: 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
 
-    .hero p {
-      font-size: 20px;
-      max-width: 700px;
-      margin: auto;
-    }
+#toggleTheme:hover {
+  transform: scale(1.08);
+  opacity: 0.9;
+}
 
-    /* Seções */
-    section {
-      padding: 80px 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
+.hero {
+  text-align: center;
+  padding: 150px 20px 80px 20px;
+  background: linear-gradient(135deg, #1d976c, #93f9b9);
+  color: #fff;
+  border-radius: 0 0 50% 50% / 0 0 10% 10%;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+}
 
-    section h2 {
-      font-size: 34px;
-      margin-bottom: 40px;
-      border-left: 6px solid #ff512f;
-      padding-left: 14px;
-      color: #ff512f;
-    }
+.hero h2 {
+  font-size: 46px;
+  margin-bottom: 20px;
+}
 
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 35px;
-    }
+.hero p {
+  font-size: 20px;
+  max-width: 700px;
+  margin: auto;
+}
 
-    .post {
-      background: #fff;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
+section {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
 
-    .post:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
-    }
+section h2 {
+  font-size: 34px;
+  margin-bottom: 40px;
+  border-left: 6px solid #ff512f;
+  padding-left: 14px;
+  color: #ff512f;
+}
 
-    .post h3 {
-      color: #dd2476;
-      margin-bottom: 12px;
-      font-size: 22px;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+}
 
-    .post img {
-      display: block;
-      margin: 0 auto 20px;
-      width: 60%;
-      max-width: 300px;
-      border-radius: 12px;
-    }
+.post {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  backdrop-filter: blur(4px);
+}
 
-    /* Obras interativas */
-    .obra-card {
-      cursor: pointer;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #ffecd2, #fcb69f);
-      border-radius: 12px;
-      transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
-    }
+.post:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  color: #fff;
+}
 
-    .obra-card:hover {
-      transform: scale(1.05) rotate(-1deg);
-      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
-      background: linear-gradient(135deg, #fcb69f, #ff512f);
-      color: #fff;
-    }
+.post h3 {
+  color: #dd2476;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
 
-    .obra-card h3 {
-      margin: 0;
-      font-size: 20px;
-    }
+.post img {
+  display: block;
+  margin: 0 auto 20px;
+  width: 60%;
+  max-width: 300px;
+  border-radius: 14px;
+  transition: transform 0.3s;
+}
 
-    .sinopse {
-      margin-top: 20px;
-      text-align: center;
-      font-style: italic;
-      color: #dd2476;
-      min-height: 50px;
-      transition: opacity 0.3s;
-    }
+.obra-card {
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  border-radius: 16px;
+  transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+}
 
-    /* Botões */
-    button {
-      background: linear-gradient(135deg, #ff512f, #dd2476);
-      border: none;
-      color: #fff;
-      padding: 14px 26px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 16px;
-      transition: 0.3s;
-    }
+.obra-card:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, #fcb69f, #ff512f);
+  color: #fff;
+}
 
-    button:hover {
-      opacity: 0.9;
-      transform: scale(1.08);
-    }
+.obra-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
 
-    /* Formulários */
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      max-width: 500px;
-      margin: auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      transition: 0.3s;
-    }
+.sinopse {
+  margin-top: 20px;
+  text-align: center;
+  font-style: italic;
+  color: #dd2476;
+  min-height: 50px;
+  transition: opacity 0.3s;
+  font-weight: bold;
+}
 
-    input,
-    textarea {
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      outline: none;
-      font-size: 16px;
-      transition: 0.3s;
-      width: 100%;
-    }
+.comentario-card {
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff5f0, #ffe6e6);
+  border-radius: 16px;
+  transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+  position: relative;
+}
 
-    input:focus,
-    textarea:focus {
-      border-color: #dd2476;
-      box-shadow: 0 0 10px rgba(221, 36, 118, 0.4);
-    }
+.comentario-card:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  color: #fff;
+}
 
-    /* Rodapé */
-    footer {
-      text-align: center;
-      padding: 40px 15px;
-      background: #222;
-      color: #fff;
-      margin-top: 50px;
-      font-size: 15px;
-    }
+.comentario-card h3 {
+  margin-bottom: 10px;
+  color: #dd2476;
+}
 
-    footer img {
-      width: 10%;
-    }
+.comentario-card p {
+  font-style: italic;
+  min-height: 50px;
+  margin-bottom: 15px;
+}
 
-    /* Tema escuro */
-    body.dark {
-      background: #222;
-      color: #f5f5f5;
-    }
+.comentario-card button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.3s;
+}
 
-    body.dark .post,
-    body.dark form {
-      background: #333;
-      color: #fff;
-    }
+.comentario-card button:hover {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
 
-    body.dark input,
-    body.dark textarea {
-      background: #444;
-      color: #fff;
-      border-color: #555;
-    }
+button:not(.comentario-card button) {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  border: none;
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
 
-    /* Media Queries */
-    @media (min-width: 1200px) {
-      body {
-        font-size: 18px;
-      }
+button:not(.comentario-card button):hover {
+  opacity: 0.9;
+  transform: scale(1.08);
+}
 
-      header {
-        padding: 20px 100px;
-      }
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 500px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
 
-      .hero {
-        padding: 200px 40px 100px 40px;
-      }
+input, textarea {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 16px;
+  transition: 0.3s;
+  width: 100%;
+}
 
-      section {
-        padding: 100px 40px;
-      }
+input:focus, textarea:focus {
+  border-color: #dd2476;
+  box-shadow: 0 0 10px rgba(221, 36, 118, 0.4);
+}
 
-      .post img {
-        width: 40%;
-      }
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  background: #222;
+  color: #fff;
+  margin-top: 50px;
+  font-size: 15px;
+}
 
-      .post {
-        padding: 35px;
-      }
+footer img {
+  width: 10%;
+  margin-top: 10px;
+}
 
-      .obra-card {
-        padding: 30px;
-      }
+body.dark {
+  background: #222;
+  color: #f5f5f5;
+}
 
-      button {
-        padding: 18px 32px;
-        font-size: 18px;
-      }
+body.dark .post, body.dark form {
+  background: #333;
+  color: #fff;
+}
 
-      form {
-        max-width: 600px;
-        padding: 40px;
-      }
-    }
+body.dark input, body.dark textarea {
+  background: #444;
+  color: #fff;
+  border-color: #555;
+}
 
-    @media (min-width: 2000px) {
-      body {
-        font-size: 22px;
-      }
+/* Media Queries */
+@media (min-width: 1200px) {
+  body { font-size: 18px; }
+  header { padding: 20px 100px; }
+  .hero { padding: 200px 40px 100px 40px; }
+  section { padding: 100px 40px; }
+  .post img { width: 40%; }
+  .post { padding: 35px; }
+  .obra-card { padding: 30px; }
+  button { padding: 18px 32px; font-size: 18px; }
+  form { max-width: 600px; padding: 40px; }
+}
 
-      header h1 {
-        font-size: 36px;
-      }
+@media (min-width: 2000px) {
+  body { font-size: 22px; }
+  header h1 { font-size: 36px; }
+  .hero h2 { font-size: 72px; }
+  .hero p { font-size: 28px; }
+  .post h3 { font-size: 28px; }
+  button { padding: 22px 40px; font-size: 22px; }
+}
+</style>
 
-      .hero h2 {
-        font-size: 72px;
-      }
-
-      .hero p {
-        font-size: 28px;
-      }
-
-      .post h3 {
-        font-size: 28px;
-      }
-
-      button {
-        padding: 22px 40px;
-        font-size: 22px;
-      }
-    }
-  </style>
 </head>
 
 <body>
 
-  <!-- ====================== Header ====================== -->
+  <!-- Header -->
   <header>
     <h1>Blog André Neves</h1>
     <nav>
@@ -329,133 +352,224 @@
         <li><a href="#biografia">Biografia</a></li>
         <li><a href="#obras">Obras</a></li>
         <li><a href="#opiniao">Opiniões</a></li>
-        <li><a href="#comentarios">Comentários</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
     <button id="toggleTheme">🌙 Mudar Tema</button>
   </header>
 
-  <!-- ====================== Hero ====================== -->
+  <!-- Hero -->
   <section class="hero">
     <h2>Bem-vindo ao Blog André Neves</h2>
     <p>Explore a trajetória, obras e reflexões sobre o renomado autor e ilustrador.</p>
   </section>
 
-  <!-- ====================== Biografia ====================== -->
+  <!-- Biografia -->
   <section id="biografia">
-    <h2>Biografia</h2>
-    <div class="post">
-      <img src="img/AndreNeves.jpg" alt="André Neves">
+    <h2 style="text-align:center; margin-bottom:20px;">Biografia</h2>
+    <div class="bio-container" style="text-align:center;">
+      <img id="andre-img" src="img/AndreNeves.jpg" alt="André Neves"
+        style="width:300px; max-width:80%; border-radius:16px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s;">
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="bio-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:80%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.2); animation:fadeIn 0.3s;">
+      <button id="close-modal"
+        style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold;">×</button>
       <h3>Quem é André Neves?</h3>
-      <p>André Neves nasceu em Recife (PE), em 1973, e vive atualmente em Porto Alegre (RS). Formado em Artes Plásticas e Relações Públicas, é escritor, ilustrador e arte-educador. Recebeu prêmios como Prêmio Jabuti e FNLIJ.</p>
+      <p>É escritor e ilustrador nascido em Recife (PE). Autor e ilustrador de mais de 100 livros, vencedor de diversos prêmios nacionais e internacionais, incluindo o <strong>Prêmio Jabuti</strong> (2003 e 2011) e o <strong>Prêmio Açorianos</strong> (2004) de melhor ilustração.</p>
+      <p>Também ganhou o <strong>FNLIJ – Fundação Nacional do Livro Infantil e Juvenil</strong> com o <strong>Prêmio Luis Jardim</strong> (Melhor Livro de Imagem) e recebeu várias menções de "Altamente Recomendável". Formado em <strong>Relações Públicas</strong> e <strong>Artes Plásticas</strong>, atua como arte-educador, promovendo palestras e oficinas sobre Literatura Infantil e Juvenil.</p>
+      <p>Participou de cursos de ilustração para infância em Sarmede, Itália. Em 2002, seu trabalho como ilustrador do livro <em>“Sebastiana e Severina”</em> foi selecionado para a mostra itinerante <em>XX Mostra Internazionale d’Illustrazione per l’infanzia Stepan Zavrel</em> na Itália, percorrendo diversas cidades. Seus livros são publicados em diversas línguas.</p>
     </div>
-  </section>
+  </div>
 
-  <!-- ====================== Obras ====================== -->
-  <section id="obras">
-    <h2>Obras mais conhecidas</h2>
-    <div class="grid" id="obrasGrid">
-      <div class="post obra-card" data-sinopse="Resumo: Conta a história de um coelho de pano que vive escondido no fundo de uma loja. Ele descobre a solidão e aprende sobre amizade e aceitação.">
-        <h3>Lino (2006)</h3>
-      </div>
-      <div class="post obra-card" data-sinopse="Resumo: Inspirado em culturas africanas, o livro acompanha histórias de ancestralidade e imaginação.">
-        <h3>Obax (2010)</h3>
-      </div>
-      <div class="post obra-card" data-sinopse="Resumo: Uma história poética que fala sobre família, identidade e sentimentos da infância.">
-        <h3>Maria Flor (2005)</h3>
-      </div>
-      <div class="post obra-card" data-sinopse="Resumo: Uma homenagem à escrita, à criatividade e à imaginação.">
-        <h3>A Caligrafia de Dona Sofia</h3>
-      </div>
+  <!-- Obras -->
+ <section id="obras">
+  <h2>Obras mais conhecidas</h2>
+  <div class="grid" id="obrasGrid">
+    <div class="obra-card" 
+         data-titulo="Lino (2006)" 
+         data-imagem="img/lino.png" 
+         data-sinopse="Conta a história de um coelho de pano que vive escondido no fundo de uma loja. Ele descobre a solidão e aprende sobre amizade e aceitação.">
+      <h3>Lino (2006)</h3>
     </div>
-    <div id="obraSinopse" class="sinopse"></div>
-  </section>
+    <div class="obra-card" 
+         data-titulo="Obax (2010)" 
+         data-imagem="img/Obax.png" 
+         data-sinopse="Inspirado em culturas africanas, o livro acompanha histórias de ancestralidade e imaginação.">
+      <h3>Obax (2010)</h3>
+    </div>
+    <div class="obra-card" 
+         data-titulo="Maria Flor (2005)" 
+         data-imagem="img/MariaPaçoca.png" 
+         data-sinopse="Uma história poética que fala sobre família, identidade e sentimentos da infância.">
+      <h3>Maria Flor (2005)</h3>
+    </div>
+    <div class="obra-card" 
+         data-titulo="A Caligrafia de Dona Sofia" 
+         data-imagem="img/Dona.png" 
+         data-sinopse="Uma homenagem à escrita, à criatividade e à imaginação.">
+      <h3>A Caligrafia de Dona Sofia</h3>
+    </div>
+  </div>
 
-  <!-- ====================== Opiniões ====================== -->
+  <!-- Modal da obra -->
+  <div id="obraModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:85%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.3); animation:fadeIn 0.3s;">
+      <button id="closeObraModal" style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold;">×</button>
+      <h3 id="obraTitulo" style="text-align:center; margin-bottom:20px;"></h3>
+      <img id="obraImagem" src="" alt="" style="width:80%; max-width:400px; display:block; margin:auto; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.2); margin-bottom:20px;">
+      <p id="obraSinopse" style="text-align:center; font-style:italic; color:#dd2476; line-height:1.6;"></p>
+      <p id="obraBrincadeira" style="text-align:center; margin-top:20px; font-weight:bold; color:#ff512f;"></p>
+    </div>
+  </div>
+</section>
+
+  <!-- Comentários -->
   <section id="opiniao">
-    <h2>Minhas Opiniões</h2>
-    <div class="grid" id="opinioesGrid">
-      <p style="grid-column:1/-1; text-align:center;">Nenhuma opinião cadastrada ainda.</p>
-    </div>
-  </section>
-
-  <!-- ====================== Comentários ====================== -->
-  <section id="comentarios">
-    <h2>Adicionar Comentário</h2>
+    <h2>Opiniões e Comentários</h2>
     <form id="commentForm">
       <input type="text" placeholder="Seu nome" required>
       <textarea placeholder="Seu comentário" rows="5" required></textarea>
       <button type="submit">Enviar Comentário</button>
     </form>
-    <div class="grid" id="commentsList" style="margin-top:30px;"></div>
+    <div class="grid" id="opinioesGrid" style="margin-top:30px;">
+      <p style="grid-column:1/-1; text-align:center;">Carregando comentários...</p>
+    </div>
   </section>
 
-  <!-- ====================== Contato ====================== -->
-  <section id="contato">
-    <h2>Contato</h2>
-    <form id="formContato">
-      <input type="text" placeholder="Seu nome" required>
-      <input type="email" placeholder="Seu email" required>
-      <textarea rows="5" placeholder="Sua mensagem" required></textarea>
-      <button type="submit">Enviar Mensagem</button>
-    </form>
-  </section>
-
-  <!-- ====================== Rodapé ====================== -->
+  <!-- Rodapé -->
   <footer>
-    <p>© 2025 - Blog sobre André Neves | Desenvolvido por Eduardo</p>
-    <img src="img/escola-sesi-logo.png" alt="">
+    <p>© 2025 - Blog sobre André Neves | Desenvolvido por Eduardo Santos Pontes e João Gabriel Bispo Fernandes</p>
+    <img src="img/escola-sesi-logo.png" alt="Escola Sesi">
   </footer>
 
-  <!-- ====================== JS ====================== -->
+  <!-- JS -->
   <script>
-    // Tema claro/escuro
-    const toggleBtn = document.getElementById("toggleTheme");
-    toggleBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Mudar Tema" : "🌙 Mudar Tema";
+    // ====================== Tema claro/escuro ======================
+const toggleBtn = document.getElementById("toggleTheme");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  toggleBtn.textContent = document.body.classList.contains("dark") 
+    ? "☀️ Mudar Tema" 
+    : "🌙 Mudar Tema";
+});
+
+// ====================== Scroll suave ===========================
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href'))
+      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ====================== Modal Biografia =======================
+const imgAndre = document.getElementById('andre-img');
+const bioModal = document.getElementById('bio-modal');
+const closeBioBtn = document.getElementById('close-modal');
+
+imgAndre.addEventListener('click', () => bioModal.style.display = 'flex');
+closeBioBtn.addEventListener('click', () => bioModal.style.display = 'none');
+bioModal.addEventListener('click', e => {
+  if (e.target === bioModal) bioModal.style.display = 'none';
+});
+
+// ====================== Scroll Header =========================
+let lastScrollTop = 0;
+const header = document.querySelector('header');
+
+window.addEventListener('scroll', () => {
+  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  header.style.transform = (scrollTop > lastScrollTop) ? 'translateY(-120%)' : 'translateY(0)';
+  lastScrollTop = Math.max(scrollTop, 0);
+});
+
+// ====================== Obra interativa (Museu Virtual) =======
+const obraCards = document.querySelectorAll('.obra-card');
+const obraModal = document.getElementById('obraModal');
+const closeObraModal = document.getElementById('closeObraModal');
+const obraTitulo = document.getElementById('obraTitulo');
+const obraImagem = document.getElementById('obraImagem');
+const obraSinopse = document.getElementById('obraSinopse');
+const obraBrincadeira = document.getElementById('obraBrincadeira');
+
+const brincadeiras = [
+  "Você sabia? Essa obra já foi exibida em várias escolas!",
+  "Dica: Observe os detalhes das ilustrações, são incríveis!",
+  "Curiosidade: André demorou meses para finalizar esta obra!",
+  "Olhe atentamente: há elementos escondidos no desenho!"
+];
+
+obraCards.forEach(card => {
+  card.addEventListener('click', () => {
+    obraTitulo.textContent = card.getAttribute('data-titulo');
+    obraImagem.src = card.getAttribute('data-imagem');
+    obraImagem.alt = card.getAttribute('data-titulo');
+    obraSinopse.textContent = card.getAttribute('data-sinopse');
+    obraBrincadeira.textContent = brincadeiras[Math.floor(Math.random() * brincadeiras.length)];
+    obraModal.style.display = 'flex';
+  });
+});
+
+closeObraModal.addEventListener('click', () => obraModal.style.display = 'none');
+obraModal.addEventListener('click', e => {
+  if (e.target === obraModal) obraModal.style.display = 'none';
+});
+
+// ====================== Backend Comentários ===================
+const API_URL = "https://backend-blog-j1zo.onrender.com/api/comentarios";
+const commentForm = document.getElementById('commentForm');
+const opinioesGrid = document.getElementById('opinioesGrid');
+
+async function carregarComentarios() {
+  opinioesGrid.innerHTML = "<p style='grid-column:1/-1;text-align:center;'>Carregando...</p>";
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    opinioesGrid.innerHTML = data.length === 0 
+      ? "<p style='grid-column:1/-1;text-align:center;'>Nenhum comentário ainda.</p>" 
+      : "";
+
+    data.reverse().forEach(c => {
+      const div = document.createElement("div");
+      div.classList.add("comentario-card");
+      div.innerHTML = `
+        <h3>${c.nome}</h3>
+        <p>${c.mensagem}</p>
+        <button onclick="deletarComentario(${c.id})">Deletar</button>
+      `;
+      opinioesGrid.appendChild(div);
     });
+  } catch (err) {
+    opinioesGrid.innerHTML = "<p style='color:red;grid-column:1/-1;text-align:center;'>Erro ao carregar comentários.</p>";
+  }
+}
 
-    // Scroll suave
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+commentForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = commentForm[0].value;
+  const mensagem = commentForm[1].value;
 
-    // Interatividade das obras
-    const obraCards = document.querySelectorAll('.obra-card');
-    const obraSinopse = document.getElementById('obraSinopse');
-    obraCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const sinopse = card.getAttribute('data-sinopse');
-        obraSinopse.style.opacity = 0;
-        setTimeout(() => {
-          obraSinopse.textContent = sinopse;
-          obraSinopse.style.opacity = 1;
-        }, 200);
-      });
-    });
+  await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome, mensagem })
+  });
 
-    // Comentários fictícios (para front-end sem backend)
-    const commentForm = document.getElementById('commentForm');
-    const commentsList = document.getElementById('commentsList');
+  commentForm.reset();
+  carregarComentarios();
+});
 
-    commentForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const author = commentForm[0].value;
-      const content = commentForm[1].value;
+async function deletarComentario(id) {
+  await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+  carregarComentarios();
+}
 
-      const div = document.createElement('div');
-      div.classList.add('post');
-      div.innerHTML = `<h3>${author}</h3><p>${content}</p>`;
-      commentsList.prepend(div);
-      commentForm.reset();
-    });
+carregarComentarios();
+
   </script>
-
 </body>
-
 </html>

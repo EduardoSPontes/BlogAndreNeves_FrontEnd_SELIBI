@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria Cultural - André Neves</title>
+  <style>
+    /* ====================== Geral ====================== */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background:#fafafa; color:#333; transition:0.4s; line-height:1.6; font-size:16px; }
+    h2 { text-align:center; margin-bottom:20px; color:#dd2476; }
+
+    /* ====================== Header ====================== */
+    header {
+      position: fixed; top:0; left:0; width:100%;
+      background: linear-gradient(135deg,#ff512f,#dd2476);
+      color:#fff; display:flex; justify-content:space-between; align-items:center;
+      padding:20px; flex-wrap:wrap; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.2);
+    }
+    header h1 { font-size:28px; }
+    nav ul { list-style:none; display:flex; gap:25px; flex-wrap:wrap; }
+    nav a { color:#fff; text-decoration:none; font-weight:bold; padding:6px 10px; border-radius:8px; transition:0.3s; }
+    nav a:hover { color:#ffe600; }
+    #toggleTheme {
+      margin-left:20px; cursor:pointer; background:linear-gradient(135deg,#ff512f,#dd2476);
+      color:#fff; padding:10px 20px; border-radius:10px; font-weight:bold; transition:0.3s;
+    }
+    #toggleTheme:hover { transform:scale(1.08); opacity:0.9; }
+
+    /* ====================== Hero ====================== */
+    .hero {
+      text-align:center; padding:60px 20px 40px;
+      background:linear-gradient(135deg,#1d976c,#93f9b9);
+      color:#fff; border-radius:0 0 50% 50% / 0 0 10% 10%;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+      margin-top:80px;
+    }
+    .hero h2 { font-size:28px; margin-bottom:15px; }
+    .hero p { font-size:16px; max-width:700px; margin:auto; }
+
+    /* ====================== Galeria 2x2 ====================== */
+    #galeria .grid {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr); /* duas colunas */
+      gap:20px;
+      position:relative;
+      padding:20px;
+    }
+    #galeria .obra {
+      position:relative;
+      text-align:center;
+      cursor:pointer;
+    }
+    #galeria .obra img {
+      width:80%;
+      max-width:200px;
+      border-radius:12px;
+      transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+    }
+    #galeria .obra img:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow:0 15px 35px rgba(0,0,0,0.35);
+      filter:brightness(1.1);
+    }
+    #galeria .obra:hover::after {
+      content: attr(data-curiosidade);
+      position:absolute; background:#ffecd2; color:#333;
+      padding:6px 12px; border-radius:10px;
+      top:-45px; left:50%; transform:translateX(-50%);
+      font-size:13px; white-space:nowrap; opacity:0.95;
+      pointer-events:none;
+    }
+
+    /* ====================== Modal ====================== */
+    .modal { display:none; position:fixed; inset:0; justify-content:center; align-items:center; z-index:1000; transition: background 0.4s ease; }
+    .modal.show { display:flex; background: rgba(0,0,0,0.8); }
+    .modal-conteudo {
+      background:#fff; padding:25px; border-radius:16px; max-width:700px; width:90%; text-align:center;
+      position:relative; animation:zoomIn 0.4s ease;
+    }
+    @keyframes zoomIn { from{transform:scale(0.7);opacity:0;} to{transform:scale(1);opacity:1;} }
+    .modal-conteudo img { width:80%; max-width:250px; margin:20px auto; display:block; border-radius:12px; }
+    #fecharModal {
+      position:absolute; top:10px; right:10px; border:none; background:#f44336; color:#fff;
+      font-size:20px; border-radius:50%; cursor:pointer; width:30px; height:30px;
+    }
+    .quiz { margin-top:20px; }
+    .quiz input { padding:10px; border:1px solid #ccc; border-radius:8px; margin-right:10px; width:60%; }
+    .quiz button {
+      padding:10px 15px; border:none; background:linear-gradient(135deg,#ff512f,#dd2476);
+      color:#fff; border-radius:8px; cursor:pointer;
+    }
+    .quiz p { margin-top:10px; font-weight:bold; margin-bottom: 30px;}
+
+    /* ====================== Footer ====================== */
+    footer {
+      text-align:center; padding:40px 15px; background:#222; color:#fff; margin-top:50px; font-size:15px;
+    }
+    footer img { width:10%; margin-top:10px; }
+
+    /* ====================== Dark Mode ====================== */
+    body.dark { background:#222; color:#f5f5f5; }
+    body.dark header { background:linear-gradient(135deg,#dd2476,#ff512f); }
+    body.dark nav a { color:#fff; }
+    body.dark #galeria .obra img { filter:brightness(0.9); }
+    body.dark .modal-conteudo { background:#333; color:#fff; }
+    body.dark .quiz input { background:#555; color:#fff; border-color:#777; }
+    body.dark .quiz button { background:linear-gradient(135deg,#dd2476,#ff512f); color:#fff; }
+
+    /* ====================== Responsivo ====================== */
+    @media (max-width:768px) {
+      #galeria .grid { grid-template-columns:1fr; }
+      .hero h2 { font-size:24px; }
+      .hero p { font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Galeria André Neves</h1>
+    <nav>
+      <ul>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="index.html">Voltar</a></li>
+      </ul>
+    </nav>
+    <button id="toggleTheme">🌙 Mudar Tema</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Bem-vindo à Galeria Cultural</h2>
+    <p>Explore as obras do renomado autor e ilustrador André Neves.</p>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria">
+    <h2>Obras em Destaque</h2>
+    <div class="grid">
+      <div class="obra" data-titulo="Lino (2006)" data-imagem="img/lino.png" data-sinopse="A história de um coelho de pano que descobre a amizade e a aceitação." data-curiosidade="Essa obra foi premiada e traduzida para outros idiomas." data-quiz="O que Lino aprende ao longo da história?">
+        <img src="img/lino.png" alt="Lino">
+      </div>
+      <div class="obra" data-titulo="Obax (2010)" data-imagem="img/obax.png" data-sinopse="Inspirado em culturas africanas, mistura ancestralidade e imaginação." data-curiosidade="Obax foi usado em projetos pedagógicos em várias escolas." data-quiz="Qual continente inspira a obra Obax?">
+        <img src="img/obax.png" alt="Obax">
+      </div>
+      <div class="obra" data-titulo="Caminho (2019)" data-imagem="img/caminho.png" data-sinopse="A jornada de um personagem em busca de autoconhecimento." data-curiosidade="Caminho foi destaque em feiras literárias." data-quiz="Qual é o objetivo do personagem em Caminho?">
+        <img src="img/caminho.png" alt="Caminho">
+      </div>
+      <div class="obra" data-titulo="Mel na Boca (2022)" data-imagem="img/mel.png" data-sinopse="Uma narrativa doce sobre superação e amizade." data-curiosidade="Mel na Boca recebeu destaque em várias feiras literárias." data-quiz="Qual é a mensagem principal da obra Mel na Boca?">
+        <img src="img/mel.png" alt="Mel na Boca">
+      </div>
+      <div class="obra" data-titulo="Maré (2023)" data-imagem="img/maré.png" data-sinopse="História que conecta sentimentos humanos à natureza." data-curiosidade="Maré recebeu prêmios de ilustração." data-quiz="Que elemento natural é simbólico em Maré?">
+        <img src="img/maré.png" alt="Maré">
+      </div>
+      <div class="obra" data-titulo="Brinquedos (2020)" data-imagem="img/brinquedo.png" data-sinopse="Uma narrativa sobre diversão, criatividade e aprendizado." data-curiosidade="Brinquedos é muito usada em clubes de leitura e atividades educativas." data-quiz="O que a obra Brinquedos incentiva nas crianças?">
+        <img src="img/brinquedo.png" alt="Brinquedos">
+      </div>
+      <div class="obra" data-titulo="Entre Nuvens (2018)" data-imagem="img/nuvens.png" data-sinopse="Uma história sobre esperança, sonhos e superação." data-curiosidade="Entre Nuvens é uma das obras mais populares do autor." data-quiz="Qual sentimento a obra Entre Nuvens transmite?">
+        <img src="img/nuvens.png" alt="Entre Nuvens">
+      </div>
+      <div class="obra"data-titulo="Dona Sofia (2021)" 
+     data-imagem="img/Dona.png" 
+     data-sinopse="Uma narrativa divertida sobre aventuras e amizade." 
+     data-curiosidade="Dona Sofia é uma das obras mais queridas pelos leitores jovens." 
+     data-quiz="Qual é a principal lição da história Dona Sofia?">
+  <img src="img/Dona.png" alt="Dona Sofia">
+</div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modalObra" class="modal">
+    <div class="modal-conteudo">
+      <button id="fecharModal">×</button>
+      <h3 id="tituloObra"></h3>
+      <img id="imagemObra" src="" alt="">
+      <p id="sinopseObra"></p>
+      <p class="curiosidade" id="curiosidadeObra"></p>
+      <div class="quiz">
+        <p id="perguntaObra"></p>
+        <input type="text" id="respostaQuiz" placeholder="Digite sua resposta...">
+        <button id="enviarQuiz">Responder</button>
+        <p id="feedbackQuiz"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 - Galeria André Neves | Desenvolvido pelos alunos Eduardo Santos Pontes e João Gabriel Bispo Fernandes</p>
+    <img src="img/escola-sesi-logo.png" alt="Escola Sesi">
+  </footer>
+
+  <!-- ====================== Script ====================== -->
+  <script>
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Mudar Tema" : "🌙 Mudar Tema";
+    });
+
+    const obras = document.querySelectorAll('.obra');
+    const modal = document.getElementById('modalObra');
+    const fecharModal = document.getElementById('fecharModal');
+    const tituloObra = document.getElementById('tituloObra');
+    const imagemObra = document.getElementById('imagemObra');
+    const sinopseObra = document.getElementById('sinopseObra');
+    const curiosidadeObra = document.getElementById('curiosidadeObra');
+    const perguntaObra = document.getElementById('perguntaObra');
+    const respostaQuiz = document.getElementById('respostaQuiz');
+    const enviarQuiz = document.getElementById('enviarQuiz');
+    const feedbackQuiz = document.getElementById('feedbackQuiz');
+
+    let respostaCorreta = "";
+    const dicas = ["🎨 Observe os detalhes!","💡 Lembre-se da mensagem principal!","✨ Curiosidade: cada obra tem sua história!"];
+
+    obras.forEach(obra => {
+      obra.addEventListener('click', () => {
+        modal.classList.add('show');
+        tituloObra.textContent = obra.dataset.titulo;
+        imagemObra.src = obra.dataset.imagem;
+        imagemObra.alt = obra.dataset.titulo;
+        sinopseObra.textContent = obra.dataset.sinopse;
+        curiosidadeObra.textContent = "💡 " + obra.dataset.curiosidade;
+        perguntaObra.textContent = obra.dataset.quiz;
+        respostaQuiz.value = "";
+        feedbackQuiz.textContent = "";
+        // respostas básicas exemplo
+        switch(obra.dataset.titulo) {
+      case "Obax (2010)":
+        respostaCorreta = "África";
+        break;
+      case "Lino (2006)":
+        respostaCorreta = "Amizade";
+        break;
+      case "Caminho (2019)":
+        respostaCorreta = "Autoconhecimento";
+        break;
+      case "Dona Sofia (2021)":
+        respostaCorreta = "Amizade";
+        break;
+      case "Mel na Boca (2022)":
+        respostaCorreta = "Superação";
+        break;
+      case "Maré (2023)":
+        respostaCorreta = "Água";
+        break;
+      case "Brinquedos (2020)":
+        respostaCorreta = "Criatividade";
+        break;
+      case "Entre Nuvens (2018)":
+        respostaCorreta = "Esperança";
+        break;
+      default:
+        respostaCorreta = "";
+    }
+      });
+    });
+
+    fecharModal.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show'); });
+
+    enviarQuiz.addEventListener('click', () => {
+      if(respostaQuiz.value.trim().toLowerCase() === respostaCorreta.toLowerCase()){
+        feedbackQuiz.textContent = "✅ Muito bem! Você acertou! " + dicas[Math.floor(Math.random()*dicas.length)];
+        feedbackQuiz.style.color = "green";
+      } else {
+        feedbackQuiz.textContent = "❌ Não é bem isso, tente novamente! " + dicas[Math.floor(Math.random()*dicas.length)];
+        feedbackQuiz.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>

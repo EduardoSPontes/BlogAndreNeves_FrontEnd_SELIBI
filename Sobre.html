@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto SELIBI - Blog André Neves</title>
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <style>
+    /* ====================== Geral ====================== */
+   /* ====================== Reset e Geral ====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #fafafa;
+  color: #333;
+  transition: 0.4s;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #dd2476;
+}
+
+/* ====================== Header ====================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  flex-wrap: wrap;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+header h1 { font-size: 28px; }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+nav a:hover { color: #ffe600; }
+
+#toggleTheme {
+  margin-left: 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#toggleTheme:hover { transform: scale(1.08); opacity: 0.9; }
+
+/* ====================== Hero ====================== */
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #1d976c, #93f9b9);
+  color: #fff;
+  border-radius: 0 0 50% 50% / 0 0 10% 10%;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+  margin-top: 80px;
+}
+
+.hero h2 { font-size: 28px; margin-bottom: 15px; }
+.hero p { font-size: 19px; max-width: 700px; margin: auto; }
+
+/* ====================== Conteúdo ====================== */
+.conteudo {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.conteudo p {
+  margin-bottom: 20px;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.conteudo strong { color: #dd2476; }
+
+/* ====================== Curiosidades Interativas ====================== */
+.curiosidade-box {
+  background: linear-gradient(135deg, #ffecd2, #ff512f);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  cursor: pointer;
+  color: #333;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.curiosidade-box:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ffe600, #dd2476);
+  color: #fff;
+}
+
+.curiosidade-box p {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  margin-top: 0;
+}
+
+.curiosidade-box.active p {
+  max-height: 200px;
+  padding-top: 10px;
+}
+
+/* ====================== Footer ====================== */
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  background: #222;
+  color: #fff;
+  margin-top: 50px;
+  font-size: 15px;
+}
+
+footer img { width: 10%; margin-top: 10px; }
+
+/* ====================== Dark Mode ====================== */
+body.dark {
+  background: #222;
+  color: #f5f5f5;
+}
+
+body.dark header {
+  background: linear-gradient(135deg, #dd2476, #ff512f);
+}
+
+body.dark nav a { color: #fff; }
+
+body.dark .curiosidade-box {
+  background: linear-gradient(135deg, #333, #555);
+  color: #fff;
+}
+
+body.dark .curiosidade-box:hover {
+  background: linear-gradient(135deg, #555, #777);
+}
+
+/* ====================== Responsivo ====================== */
+/* Celular */
+@media (max-width: 768px) {
+  .hero h2 { font-size: 24px; }
+  .hero p { font-size: 14px; }
+  .conteudo p { font-size: 16px; }
+  header h1 { font-size: 22px; }
+  nav ul { gap: 15px; }
+  #toggleTheme { padding: 8px 16px; font-size: 14px; }
+}
+
+/* Desktop médio */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  body { font-size: 18px; }
+  header { padding: 25px 80px; }
+  header h1 { font-size: 32px; }
+  nav ul { gap: 30px; }
+  .hero { padding: 180px 40px 80px; }
+  .hero h2 { font-size: 38px; }
+  .hero p { font-size: 20px; max-width: 750px; }
+  .conteudo { max-width: 1000px; padding: 50px 40px; }
+  .curiosidade-box { padding: 25px; font-size: 16px; }
+  footer { font-size: 16px; padding: 50px 40px; }
+}
+
+/* Desktop grande */
+@media (min-width: 1600px) and (max-width: 1999px) {
+  body { font-size: 20px; }
+  header { padding: 30px 100px; }
+  header h1 { font-size: 36px; }
+  nav ul { gap: 35px; }
+  .hero { padding: 200px 50px 100px; }
+  .hero h2 { font-size: 46px; }
+  .hero p { font-size: 22px; max-width: 850px; }
+  .conteudo { max-width: 1100px; padding: 60px 50px; }
+  .curiosidade-box { padding: 30px; font-size: 18px; }
+  footer { font-size: 18px; padding: 60px 50px; }
+}
+
+/* TV / Ultra HD */
+@media (min-width: 2000px) {
+  body { font-size: 22px; }
+  header { padding: 40px 120px; }
+  header h1 { font-size: 42px; }
+  nav ul { gap: 40px; }
+  .hero { padding: 250px 60px 120px; }
+  .hero h2 { font-size: 60px; }
+  .hero p { font-size: 28px; max-width: 1000px; }
+  .conteudo { max-width: 1300px; padding: 70px 60px; }
+  .curiosidade-box { padding: 35px; font-size: 20px; }
+  footer { font-size: 20px; padding: 70px 60px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Blog André Neves</h1>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre o Projeto</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="index.html">Voltar</a></li>
+      </ul>
+    </nav>
+    <button id="toggleTheme">🌙 Mudar Tema</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Projeto SELIBI</h2>
+    <p>O projeto <strong>SELIBI</strong> (Semana do Livro e da Biblioteca) da Escola SESI de Barra Bonita - Ce263 incentiva a leitura, a criatividade e o compartilhamento de histórias entre os alunos. Com apoio da <strong>Professora Alessandra Cristina Zambonatto Zeber</strong> e do <strong>Bibliotecário Luciano Gonçalves De Souza Filho</strong>, o evento promove experiências únicas, educativas e interativas.</p>
+  </section>
+
+  <!-- Conteúdo -->
+  <section id="sobre" class="conteudo">
+    <h3>Sobre o Projeto</h3>
+    <p>O blog foi criado como parte do projeto <strong>SELIBI</strong>, que ocorre anualmente, reunindo alunos para atividades literárias, contação de histórias e oficinas criativas. É uma forma divertida e educativa de estimular a paixão pela leitura.</p>
+    <p>O projeto valoriza a participação ativa dos estudantes, incentivando a expressão de ideias, criação de textos e interação com os colegas, promovendo aprendizado de forma lúdica e envolvente.</p>
+    <p>Local: <strong>Escola SESI de Barra Bonita - Ce263</strong></p>
+  </section>
+
+  <!-- Curiosidades -->
+  <section id="curiosidades" class="conteudo">
+    <h3>Curiosidades do SELIBI</h3>
+    <div class="curiosidade-box">
+      Descubra a periodicidade do evento!
+      <p>A<strong>SELIBI</strong> acontece todos os anos, reunindo alunos em atividades literárias interativas e oficinas criativas.</p>
+    </div>
+    <div class="curiosidade-box">
+      Conheça uma das atividades do projeto!
+      <p>Durante a <strong>SELIBI</strong>, os alunos podem criar projetos falando sobre seu artista literário e compartilhar com colegas e professores, estimulando a escrita e seu conhecimento pelo artista.</p>
+    </div>
+    <div class="curiosidade-box">
+      Saiba o principal benefício do SELIBI!
+      <p>O evento incentiva a leitura e a escrita criativa, desenvolvendo habilidades cognitivas e culturais de forma divertida e interativa, tornando o aprendizado prazeroso.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 - Galeria André Neves | Desenvolvido pelos alunos Eduardo Santos Pontes e João Gabriel Bispo Fernandes</p>
+    <img src="img/escola-sesi-logo.png" alt="Escola Sesi">
+  </footer>
+
+  <script>
+    // Tema Claro/Escuro
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Mudar Tema" : "🌙 Mudar Tema";
+    });
+
+    // Curiosidades interativas tipo acordeão
+    const curiosidades = document.querySelectorAll('.curiosidade-box');
+    curiosidades.forEach(box => {
+      box.addEventListener('click', () => {
+        box.classList.toggle('active');
+      });
+    });
+
+let lastScrollTop = 0;
+const header = document.querySelector('header');
+
+window.addEventListener('scroll', () => {
+  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  header.style.transform = (scrollTop > lastScrollTop) ? 'translateY(-120%)' : 'translateY(0)';
+  lastScrollTop = Math.max(scrollTop, 0);
+});
+  </script>
+
+</body>
+</html>

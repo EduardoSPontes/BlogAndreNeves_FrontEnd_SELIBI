@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog André Neves</title>
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
 
   <!-- ========================== CSS ========================== -->
 <style>
@@ -338,6 +339,88 @@ body.dark input, body.dark textarea {
   .post h3 { font-size: 28px; }
   button { padding: 22px 40px; font-size: 22px; }
 }
+
+/* ================== Mobile (até 600px) ================== */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  nav a {
+    padding: 8px 12px;
+    width: 100%;
+    text-align: left;
+  }
+
+  #toggleTheme {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 120px 15px 60px 15px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 60px 15px;
+  }
+
+  section h2 {
+    font-size: 26px;
+  }
+
+  .post {
+    padding: 20px;
+  }
+
+  .post img {
+    width: 80%;
+  }
+
+  .obra-card {
+    padding: 20px;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  .comentario-card {
+    padding: 15px;
+  }
+}
 </style>
 
 </head>
@@ -352,7 +435,8 @@ body.dark input, body.dark textarea {
         <li><a href="#biografia">Biografia</a></li>
         <li><a href="#obras">Obras</a></li>
         <li><a href="#opiniao">Opiniões</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="Sobre.html">Contato</a></li>
+        <li><a href="Obra.html">Exposição</a></li>
       </ul>
     </nav>
     <button id="toggleTheme">🌙 Mudar Tema</button>
@@ -373,7 +457,7 @@ body.dark input, body.dark textarea {
     </div>
   </section>
 
-  <!-- Modal -->
+  <!-- Modal Biografia -->
   <div id="bio-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
     <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:80%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.2); animation:fadeIn 0.3s;">
       <button id="close-modal"
@@ -386,50 +470,38 @@ body.dark input, body.dark textarea {
   </div>
 
   <!-- Obras -->
- <section id="obras">
-  <h2>Obras mais conhecidas</h2>
-  <div class="grid" id="obrasGrid">
-    <div class="obra-card" 
-         data-titulo="Lino (2006)" 
-         data-imagem="img/lino.png" 
-         data-sinopse="Conta a história de um coelho de pano que vive escondido no fundo de uma loja. Ele descobre a solidão e aprende sobre amizade e aceitação.">
-      <h3>Lino (2006)</h3>
+  <section id="obras">
+    <h2>Obras mais conhecidas</h2>
+    <div class="grid" id="obrasGrid">
+      <div class="obra-card" data-titulo="Lino (2006)" data-imagem="img/lino.png" data-sinopse="Conta a história de um coelho de pano que vive escondido no fundo de uma loja. Ele descobre a solidão e aprende sobre amizade e aceitação.">
+        <h3>Lino (2006)</h3>
+      </div>
+      <div class="obra-card" data-titulo="Obax (2010)" data-imagem="img/Obax.png" data-sinopse="Inspirado em culturas africanas, o livro acompanha histórias de ancestralidade e imaginação.">
+        <h3>Obax (2010)</h3>
+      </div>
+      <div class="obra-card" data-titulo="Maria Paçoca (2008)" data-imagem="img/MariaPaçoca.png" data-sinopse="Uma história poética que fala sobre família, identidade e sentimentos da infância.">
+        <h3>Maria Paçoca (2008)</h3>
+      </div>
+      <div class="obra-card" data-titulo="A Caligrafia de Dona Sofia" data-imagem="img/Dona.png" data-sinopse="Uma homenagem à escrita, à criatividade e à imaginação.">
+        <h3>A Caligrafia de Dona Sofia</h3>
+      </div>
     </div>
-    <div class="obra-card" 
-         data-titulo="Obax (2010)" 
-         data-imagem="img/Obax.png" 
-         data-sinopse="Inspirado em culturas africanas, o livro acompanha histórias de ancestralidade e imaginação.">
-      <h3>Obax (2010)</h3>
-    </div>
-    <div class="obra-card" 
-         data-titulo="Maria Flor (2005)" 
-         data-imagem="img/MariaPaçoca.png" 
-         data-sinopse="Uma história poética que fala sobre família, identidade e sentimentos da infância.">
-      <h3>Maria Flor (2005)</h3>
-    </div>
-    <div class="obra-card" 
-         data-titulo="A Caligrafia de Dona Sofia" 
-         data-imagem="img/Dona.png" 
-         data-sinopse="Uma homenagem à escrita, à criatividade e à imaginação.">
-      <h3>A Caligrafia de Dona Sofia</h3>
-    </div>
-  </div>
 
-  <!-- Modal da obra -->
-  <div id="obraModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:1000;">
-    <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:85%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.3); animation:fadeIn 0.3s;">
-      <button id="closeObraModal" style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold;">×</button>
-      <h3 id="obraTitulo" style="text-align:center; margin-bottom:20px;"></h3>
-      <img id="obraImagem" src="" alt="" style="width:80%; max-width:400px; display:block; margin:auto; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.2); margin-bottom:20px;">
-      <p id="obraSinopse" style="text-align:center; font-style:italic; color:#dd2476; line-height:1.6;"></p>
-      <p id="obraBrincadeira" style="text-align:center; margin-top:20px; font-weight:bold; color:#ff512f;"></p>
+    <!-- Modal Obras -->
+    <div id="obraModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:1000;">
+      <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:85%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.3); animation:fadeIn 0.3s;">
+       <button id="closeObraModal" style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px;   height:30px; cursor:pointer; font-weight:bold; display:flex;justify-content:center; align-items:center;font-size:18px;">×</button>
+        <h3 id="obraTitulo" style="text-align:center; margin-bottom:20px;"></h3>
+        <img id="obraImagem" src="" alt="" style="width:80%; max-width:400px; display:block; margin:auto; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.2); margin-bottom:20px;">
+        <p id="obraSinopse" style="text-align:center; font-style:italic; color:#dd2476; line-height:1.6;"></p>
+        <p id="obraBrincadeira" style="text-align:center; margin-top:20px; font-weight:bold; color:#ff512f;"></p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- Comentários -->
   <section id="opiniao">
-    <h2>Opiniões e Comentários</h2>
+    <h2>Suas Opiniões</h2>
     <form id="commentForm">
       <input type="text" placeholder="Seu nome" required>
       <textarea placeholder="Seu comentário" rows="5" required></textarea>
@@ -442,7 +514,8 @@ body.dark input, body.dark textarea {
 
   <!-- Rodapé -->
   <footer>
-    <p>© 2025 - Blog sobre André Neves | Desenvolvido por Eduardo Santos Pontes e João Gabriel Bispo Fernandes</p>
+    <p>© 2025 - Blog sobre André Neves | Desenvolvido pelos alunos Eduardo Santos Pontes e João Gabriel Bispo Fernandes <br>
+      Escola SESI Ce263</p>
     <img src="img/escola-sesi-logo.png" alt="Escola Sesi">
   </footer>
 
@@ -460,11 +533,18 @@ toggleBtn.addEventListener("click", () => {
 // ====================== Scroll suave ===========================
 document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(link.getAttribute('href'))
-      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const href = link.getAttribute('href');
+
+    if (href.startsWith("#")) { // só aplica scroll suave em âncoras internas
+      e.preventDefault();
+      document.querySelector(href).scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
   });
 });
+
 
 // ====================== Modal Biografia =======================
 const imgAndre = document.getElementById('andre-img');

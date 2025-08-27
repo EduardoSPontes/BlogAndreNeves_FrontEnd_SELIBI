@@ -49,6 +49,10 @@ header {
 
 header h1 { font-size: 28px; }
 
+#menu-toggle {
+  display: none;
+}
+
 nav ul {
   list-style: none;
   display: flex;
@@ -177,12 +181,66 @@ body.dark .curiosidade-box:hover {
 /* ====================== Responsivo ====================== */
 /* Celular */
 @media (max-width: 768px) {
+  /* Hero */
   .hero h2 { font-size: 24px; }
   .hero p { font-size: 14px; }
   .conteudo p { font-size: 16px; }
-  header h1 { font-size: 22px; }
-  nav ul { gap: 15px; }
-  #toggleTheme { padding: 8px 16px; font-size: 14px; }
+
+  /* Header */
+  header {
+    flex-direction: column;       /* empilha título, menu e botão */
+    align-items: center;          /* centraliza horizontalmente */
+    padding: 15px 20px;
+    gap: 10px;                     /* espaço entre os elementos */
+  }
+
+  header h1 {
+    font-size: 22px;
+    margin: 0;
+    text-align: center;
+  }
+
+    #menu-toggle {
+        display: block;
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        margin-bottom: 5px;
+    }
+
+  /* Menu */
+  nav ul {
+    flex-direction: column;       /* menu vertical */
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+    display: none;                /* escondido por padrão */
+    justify-content: center;
+    align-items: center;
+  }
+
+  nav ul.show {
+    display: flex;                /* quando aberto */
+  }
+
+  nav li { width: 100%; }
+  nav a {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  /* Botão tema */
+  #toggleTheme {
+    margin: 10px 0 0 0;
+    width: 100%;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
 }
 
 /* Desktop médio */
@@ -233,6 +291,7 @@ body.dark .curiosidade-box:hover {
   <!-- Header -->
   <header>
     <h1>Blog André Neves</h1>
+    <button id="menu-toggle">☰</button>
     <nav>
       <ul>
         <li><a href="#sobre">Sobre o Projeto</a></li>
@@ -304,6 +363,14 @@ window.addEventListener('scroll', () => {
   header.style.transform = (scrollTop > lastScrollTop) ? 'translateY(-120%)' : 'translateY(0)';
   lastScrollTop = Math.max(scrollTop, 0);
 });
+
+const menuToggle = document.getElementById('menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('show');
+    });
+
+
   </script>
 
 </body>

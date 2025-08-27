@@ -36,6 +36,7 @@ body {
   background-attachment: fixed;
 }
 
+/* ===== Header e Menu ===== */
 header {
   position: fixed;
   top: 0;
@@ -58,6 +59,11 @@ header h1 {
   color: #fff;
 }
 
+#menu-toggle {
+  display: none;
+}
+
+/* Menu padrão (desktop) */
 nav ul {
   list-style: none;
   display: flex;
@@ -78,6 +84,7 @@ nav a:hover {
   color: #ffe600;
 }
 
+/* Botão Tema */
 #toggleTheme {
   margin-left: 20px;
   cursor: pointer;
@@ -342,84 +349,127 @@ body.dark input, body.dark textarea {
 
 /* ================== Mobile (até 600px) ================== */
 @media (max-width: 600px) {
-  body {
-    font-size: 14px;
-  }
+    body {
+        font-size: 14px;
+    }
 
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px 20px;
-  }
+    header {
+        flex-direction: column;
+        align-items: center; /* centraliza o conteúdo do header */
+        padding: 15px 20px;
+    }
 
-  header h1 {
-    font-size: 22px;
-    margin-bottom: 10px;
-  }
+    header h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
 
-  nav ul {
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-  }
+    /* Menu Hambúrguer */
+    #menu-toggle {
+        display: block;
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
 
-  nav a {
-    padding: 8px 12px;
-    width: 100%;
-    text-align: left;
-  }
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        text-align: center;
+        padding: 0;
+        display: none;
+        justify-content: center;
+        align-items: center; /* centraliza horizontalmente */
+    }
 
-  #toggleTheme {
-    margin-left: 0;
-    margin-top: 10px;
-    width: 100%;
-    text-align: center;
-  }
+    nav ul.show {
+        display: flex;
+    }
 
-  .hero {
-    padding: 120px 15px 60px 15px;
-  }
+    nav li {
+        width: 100%;
+        text-align: center;
+    }
 
-  .hero h2 {
-    font-size: 28px;
-  }
+    nav a {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 10px 0;
+        text-align: center;
+    }
 
-  .hero p {
-    font-size: 16px;
-  }
+    #toggleTheme {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+    }
 
-  section {
-    padding: 60px 15px;
-  }
+    .hero {
+        padding: 120px 15px 60px 15px;
+        text-align: center;
+    }
 
-  section h2 {
-    font-size: 26px;
-  }
+    .hero h2 {
+        font-size: 28px;
+    }
 
-  .post {
-    padding: 20px;
-  }
+    .hero p {
+        font-size: 16px;
+    }
 
-  .post img {
-    width: 80%;
-  }
+    section {
+        padding: 60px 15px;
+        text-align: center;
+    }
 
-  .obra-card {
-    padding: 20px;
-  }
+    section h2 {
+        font-size: 26px;
+    }
 
-  form {
-    padding: 20px;
-  }
+    .post {
+        padding: 20px;
+        margin: 0 auto;
+    }
 
-  button {
-    width: 100%;
-    padding: 14px 0;
-  }
+    .post img {
+        width: 80%;
+        display: block;
+        margin: 0 auto;
+    }
 
-  .comentario-card {
-    padding: 15px;
-  }
+    .obra-card {
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    form {
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px 0;
+    }
+
+    .comentario-card {
+        padding: 15px;
+        margin: 0 auto;
+    }
+
+    footer img {
+        width: 30%;
+        max-width: 200px;
+        display: block;
+        margin: 0 auto;
+    }
 }
 </style>
 
@@ -430,6 +480,7 @@ body.dark input, body.dark textarea {
   <!-- Header -->
   <header>
     <h1>Blog André Neves</h1>
+     <button id="menu-toggle">☰</button>
     <nav>
       <ul>
         <li><a href="#biografia">Biografia</a></li>
@@ -544,6 +595,13 @@ document.querySelectorAll('nav a').forEach(link => {
     }
   });
 });
+
+   // Menu hambúrguer mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('show');
+    });
 
 
 // ====================== Modal Biografia =======================

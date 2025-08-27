@@ -27,6 +27,10 @@
     }
     #toggleTheme:hover { transform:scale(1.08); opacity:0.9; }
 
+    #menu-toggle {
+  display: none;
+}
+
     /* ====================== Hero ====================== */
     .hero {
       text-align:center; padding:60px 20px 40px;
@@ -108,11 +112,73 @@
     body.dark .quiz button { background:linear-gradient(135deg,#dd2476,#ff512f); color:#fff; }
 
     /* ====================== Responsivo ====================== */
-    @media (max-width:768px) {
-      #galeria .grid { grid-template-columns:1fr; }
-      .hero h2 { font-size:24px; }
-      .hero p { font-size:14px; }
+   @media (max-width: 600px) {
+    header {
+        flex-direction: column; /* empilha elementos */
+        align-items: center;    /* centraliza horizontalmente */
+        padding: 15px 20px;
+        gap: 10px;              /* espaço entre título, menu e botão */
     }
+
+    header h1 {
+        font-size: 20px;
+        margin: 0;
+        text-align: center;
+    }
+
+    #menu-toggle {
+        display: block;
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        margin-bottom: 5px;
+    }
+
+    nav ul {
+        flex-direction: column;       /* menu vertical */
+        gap: 10px;
+        width: 100%;
+        text-align: center;
+        display: none;                /* começa escondido */
+        justify-content: center;
+        align-items: center;          /* centraliza os itens */
+    }
+
+    nav ul.show {
+        display: flex;                /* mostra menu quando ativado */
+    }
+
+    nav li {
+        width: 100%;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        text-align: center;
+    }
+
+    #toggleTheme {
+        margin: 10px 0 0 0;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+     #menu-toggle {
+        display: block;
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+
+}
   </style>
 </head>
 <body>
@@ -120,6 +186,7 @@
   <!-- Header -->
   <header>
     <h1>Galeria André Neves</h1>
+     <button id="menu-toggle">☰</button>
     <nav>
       <ul>
         <li><a href="#galeria">Galeria</a></li>
@@ -271,6 +338,13 @@
         feedbackQuiz.textContent = "❌ Não é bem isso, tente novamente! " + dicas[Math.floor(Math.random()*dicas.length)];
         feedbackQuiz.style.color = "red";
       }
+    });
+
+      // Menu hambúrguer mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('show');
     });
   </script>
 

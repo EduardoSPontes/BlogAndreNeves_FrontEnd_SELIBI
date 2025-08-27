@@ -16,7 +16,8 @@
       position: fixed; top:0; left:0; width:100%;
       background: linear-gradient(135deg,#ff512f,#dd2476);
       color:#fff; display:flex; justify-content:space-between; align-items:center;
-      padding:20px; flex-wrap:wrap; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.2);
+      padding:20px; flex-wrap:wrap; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.2); transition: transform 0.4s ease;
+
     }
     header h1 { font-size:28px; }
     nav ul { list-style:none; display:flex; gap:25px; flex-wrap:wrap; }
@@ -276,6 +277,23 @@
       document.body.classList.toggle("dark");
       toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Mudar Tema" : "🌙 Mudar Tema";
     });
+
+    let lastScrollTop = 0;
+const header = document.querySelector('header');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (scrollTop > lastScrollTop && scrollTop > 100) {
+    // Se está descendo e passou 100px, esconde o header
+    header.style.transform = 'translateY(-100%)';
+  } else {
+    // Se está subindo, mostra o header
+    header.style.transform = 'translateY(0)';
+  }
+
+  lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // evita valores negativos
+});
 
     const obras = document.querySelectorAll('.obra');
     const modal = document.getElementById('modalObra');

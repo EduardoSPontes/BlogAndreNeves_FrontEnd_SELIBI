@@ -459,9 +459,52 @@ body.dark input, body.dark textarea {
         padding: 14px 0;
     }
 
-    .comentario-card {
-        padding: 15px;
+    /* Opiniões / Comentários */
+    .comentarios-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
         margin: 0 auto;
+        width: 100%;
+    }
+
+   .comentario-card {
+    position: relative;
+    padding: 15px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: left;
+    border-radius: 10px;
+}
+
+.comentario-card button.deletar {
+    position: absolute;
+
+    width: 62px;   /* tamanho igual de largura */
+    height: 32px;  /* e altura */
+    background: #f44336;
+    color: #fff;
+    font-size: 15px; /* um pouco maior pro X ficar central */
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+    .comentario-card h4 {
+        font-size: 16px;
+        margin-bottom: 8px;
+        text-align: center; /* deixa o nome do autor centralizado */
+    }
+
+    .comentario-card p {
+        font-size: 14px;
+        line-height: 1.5;
     }
 
     footer img {
@@ -471,6 +514,7 @@ body.dark input, body.dark textarea {
         margin: 0 auto;
     }
 }
+
 </style>
 
 </head>
@@ -510,9 +554,10 @@ body.dark input, body.dark textarea {
 
   <!-- Modal Biografia -->
   <div id="bio-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
-    <div style="background:#fff; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:80%; overflow-y:auto; box-shadow:0 8px 30px rgba(0,0,0,0.2); animation:fadeIn 0.3s;">
+   <div style="background:#fff; color:#333; padding:30px; border-radius:16px; max-width:700px; width:90%; position:relative; max-height:80%; overflow-y:auto; box-shadow:0 12px 40px rgba(0,0,0,0.3); animation:fadeIn 0.3s; transition: background 0.3s, color 0.3s;">
+
       <button id="close-modal"
-        style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold;">×</button>
+        style="position:absolute; top:15px; right:15px; background:#f44336; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold; display:flex; justify-content:center; align-items:center; font-size:16px;">×</button>
       <h3>Quem é André Neves?</h3>
       <p>É escritor e ilustrador nascido em Recife (PE). Autor e ilustrador de mais de 100 livros, vencedor de diversos prêmios nacionais e internacionais, incluindo o <strong>Prêmio Jabuti</strong> (2003 e 2011) e o <strong>Prêmio Açorianos</strong> (2004) de melhor ilustração.</p>
       <p>Também ganhou o <strong>FNLIJ – Fundação Nacional do Livro Infantil e Juvenil</strong> com o <strong>Prêmio Luis Jardim</strong> (Melhor Livro de Imagem) e recebeu várias menções de "Altamente Recomendável". Formado em <strong>Relações Públicas</strong> e <strong>Artes Plásticas</strong>, atua como arte-educador, promovendo palestras e oficinas sobre Literatura Infantil e Juvenil.</p>
@@ -552,7 +597,7 @@ body.dark input, body.dark textarea {
 
   <!-- Comentários -->
   <section id="opiniao">
-    <h2>Suas Opiniões</h2>
+    <h2>Suas opiniões</h2>
     <form id="commentForm">
       <input type="text" placeholder="Seu nome" required>
       <textarea placeholder="Seu comentário" rows="5" required></textarea>
@@ -620,9 +665,17 @@ let lastScrollTop = 0;
 const header = document.querySelector('header');
 
 window.addEventListener('scroll', () => {
-  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-  header.style.transform = (scrollTop > lastScrollTop) ? 'translateY(-120%)' : 'translateY(0)';
-  lastScrollTop = Math.max(scrollTop, 0);
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (scrollTop > lastScrollTop && scrollTop > 100) {
+    // Se está descendo e passou 100px, esconde o header
+    header.style.transform = 'translateY(-100%)';
+  } else {
+    // Se está subindo, mostra o header
+    header.style.transform = 'translateY(0)';
+  }
+
+  lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // evita valores negativos
 });
 
 // ====================== Obra interativa (Museu Virtual) =======
@@ -677,7 +730,7 @@ async function carregarComentarios() {
       div.innerHTML = `
         <h3>${c.nome}</h3>
         <p>${c.mensagem}</p>
-        <button onclick="deletarComentario(${c.id})">Deletar</button>
+        <button class="deletar" onclick="deletarComentario(${c.id})">Deletar</button>
       `;
       opinioesGrid.appendChild(div);
     });

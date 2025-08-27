@@ -362,13 +362,21 @@ body.dark .curiosidade-box:hover {
       });
     });
 
-let lastScrollTop = 0;
+    let lastScrollTop = 0;
 const header = document.querySelector('header');
 
 window.addEventListener('scroll', () => {
-  let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-  header.style.transform = (scrollTop > lastScrollTop) ? 'translateY(-120%)' : 'translateY(0)';
-  lastScrollTop = Math.max(scrollTop, 0);
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (scrollTop > lastScrollTop && scrollTop > 100) {
+    // Se está descendo e passou 100px, esconde o header
+    header.style.transform = 'translateY(-100%)';
+  } else {
+    // Se está subindo, mostra o header
+    header.style.transform = 'translateY(0)';
+  }
+
+  lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // evita valores negativos
 });
 
 const menuToggle = document.getElementById('menu-toggle');
